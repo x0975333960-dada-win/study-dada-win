@@ -1206,7 +1206,7 @@ section#watchpage{padding:0;background:#fff}
 .slide.brand .bcta{background:#ff5a1f;color:#fff;font-weight:900;font-size:clamp(16px,2vw,32px);letter-spacing:.08em;padding:.42em 1.8em;margin-top:.7em;border:2px solid rgba(255,255,255,.35);border-radius:8px}
 .slide.brand .bcta:hover{background:#ff7340}
 @media (max-width:1020px){.slide.brand .bmsg{max-width:44%}}
-@media (max-width:680px){.slide.brand{place-items:end center}.net .nd{display:none}.net .nm{display:block}.net img{left:var(--mx);top:var(--my);width:var(--md)}.net img.mh{display:none}.slide.brand .bmsg,.slide.brand:not(:first-child) .bmsg{max-width:92%;margin:0 auto 60px}.slide.brand .bmsg::before{display:none}.slide.brand .b1 span{font-size:11vw}.slide.brand .b1 strong{font-size:13.5vw}}
+@media (max-width:680px){.slide.brand{place-items:end center}.net .nd{display:none}.net .nm{display:block}.net img{left:var(--mx);top:var(--my);width:var(--md)}.net img.mh{display:none}.slide.brand .bmsg,.slide.brand:not(:first-child) .bmsg{max-width:92%;margin:0 auto 56px}.slide.brand .bmsg::before{display:none}.slide.brand .b1 span{font-size:8.4vw}.slide.brand .b1 strong{font-size:10.4vw}.slide.brand .b3{font-size:13px;margin-top:.6em}.slide.brand .bcta{font-size:15px;margin-top:.6em}}
 
 /* ===== 上線版：尚未接後端的功能先收起來 ===== */
 .live .hcart,.live #hUser,.live .proto,.live .lcard .pr,.live #lsort,.live [data-k="type"],.live .lflt .sg:nth-of-type(3),.live .ip5,.live a[href="#events"],.live a[href="#cart"],.live a[href^="#member-"]{display:none!important}
@@ -2460,8 +2460,8 @@ section#watchpage{padding:0;background:#fff}
     $('slides').innerHTML = H.map(function(x, i){
       if (x.brand) {
         // [老師, 桌機 x,y,直徑(%寬), 手機 x,y,直徑；手機直徑 0 = 不顯示]，前六位是放大的位置
-        var P = [['claire',19.5,49,12,50,21,31],['tianxun',8.5,23,10.5,17,12,21],['chenyu',25,84,9,84,12,21],['huangzhong',80.5,20,9.5,13,36,19],['xuhao',80.5,57,11.5,87,36,19],['chenli',92.5,82,9,50,44,15],
-          ['zichang',29.5,14,5.6,33,40,9],['tianhao',21,22,4.6,67,40,9],['jiying',6.8,56,6.6,0,0,0],['weizhong',16.5,75,3.8,0,0,0],['effy',6.8,84,5.6,0,0,0],['tim',70,14,5.6,0,0,0],['guanting',94,16,7,0,0,0],['liuye',88.5,37,3.9,0,0,0],['yourun',93,56,6.6,0,0,0],['wangwei',76,79,6,0,0,0]];
+        var P = [['claire',19.5,49,12,50,16,26],['tianxun',8.5,23,10.5,16,10,19],['chenyu',25,84,9,84,10,19],['huangzhong',80.5,20,9.5,14,30,17],['xuhao',80.5,57,11.5,86,30,17],['chenli',92.5,82,9,50,35,14],
+          ['zichang',29.5,14,5.6,32,36,8],['tianhao',21,22,4.6,68,36,8],['jiying',6.8,56,6.6,0,0,0],['weizhong',16.5,75,3.8,0,0,0],['effy',6.8,84,5.6,0,0,0],['tim',70,14,5.6,0,0,0],['guanting',94,16,7,0,0,0],['liuye',88.5,37,3.9,0,0,0],['yourun',93,56,6.6,0,0,0],['wangwei',76,79,6,0,0,0]];
         var E = [[1,7],[7,6],[1,0],[0,8],[8,10],[0,9],[9,2],[10,2],[0,2],[11,3],[3,12],[3,13],[13,14],[13,4],[4,14],[4,15],[15,5],[14,5],[6,0]], EM = [[1,0],[0,2],[1,3],[2,4],[3,6],[6,5],[5,7],[7,4],[0,5]];
         var ln = function(es, o){ return es.map(function(e){ var p = P[e[0]], q = P[e[1]]; return '<line x1="' + p[o] + '" y1="' + p[o + 1] + '" x2="' + q[o] + '" y2="' + q[o + 1] + '"/>'; }).join(''); };
         return '<div class="slide brand' + (i ? '' : ' on') + '"><div class="net" aria-hidden="true"><svg class="nd" viewBox="0 0 100 100" preserveAspectRatio="none">' + ln(E, 1) + '</svg><svg class="nm" viewBox="0 0 100 100" preserveAspectRatio="none">' + ln(EM, 4) + '</svg>' +
