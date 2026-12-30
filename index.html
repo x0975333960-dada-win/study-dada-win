@@ -1215,6 +1215,81 @@ section#watchpage{padding:0;background:#fff}
 .live .lhx .bdg.soon{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
 .live .pbox .btn{width:100%}
 .gform{display:grid;gap:14px;justify-items:start}
+/* ===== 美化 2026-12-31：只改樣式。要還原，刪掉這一段即可 ===== */
+/* 字級 7 階：13、15、17、20、26、34、大標 */
+.topbar,.topbar .wrap,.topbar .tag,.logo small,.bdg,.lcard .bdg,.li,.trow span,.awards small,footer .copy,footer .copy *{font-size:13px}
+.hnav a,.mt a,.gh .gk,.gh p:last-child,.htag,.tagx button,.qt button,.trow b,.awards span,.hsec .book p,.hsec .post p,.hsec .gow,.bcta,.hsearch input,footer,footer li,footer p{font-size:15px}
+.topbar b,.lt,.post h3,.hsec .post h3,.telgrid span,.hsec .habout>p,.slogan>p,footer h4{font-size:17px}
+.logo strong,.book b,.telgrid b,.post .pic span{font-size:20px}
+.gh h2,.book .bc{font-size:26px}
+.hsec .mt h2,.slogan h2{font-size:34px;font-weight:700}
+.gh h2{font-weight:700}
+.lt,.post h3,.book b{font-weight:700}
+.awards b{font-size:48px;font-weight:700}
+.gow i{font-size:13px}
+.li{opacity:1;color:rgba(255,255,255,.7)}
+.lsec .li,.mlg .li{color:inherit;opacity:.8}
+/* 區塊間距上下一致 */
+section.hsec,section.hsec:last-of-type{padding:48px 0}
+.slogan{padding-top:0;padding-bottom:0}
+.gsec{padding:40px 0}
+.gsec:last-child{padding-bottom:0}
+/* 斷行：標題平均分行，不留單字 */
+/* 標題與引言只在標點處換行，不把詞拆開 */
+.mt h2,.slogan h2,.gh h2,.gh p,.htag,.slogan>p,.awards small{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.lt,.li,.book b,.post h3,.habout>p,.post p,.book p{text-wrap:pretty}
+/* 「即將開放」移到封面左下，封面改由下方文字交代老師 */
+.lcard .bdg{right:auto;left:0;bottom:0;border-radius:0 6px 0 0}
+.lcard .cov.cut .cn{display:none}
+.lcard .cov.cut .cx{padding-bottom:26px}
+/* 鍵盤焦點 */
+a:focus-visible,button:focus-visible{outline:3px solid #8fb8ff;outline-offset:2px}
+/* 手機底部「預約試聽」：藍底白字 */
+.fab a:first-child{color:#fff}
+@media (max-width:1020px){
+  /* 點擊範圍至少 44px，外觀不放大 */
+  .menu-btn{min-width:48px;height:44px;justify-content:center}
+  #menuClose{width:44px;height:44px}
+  .bnav{gap:0}
+  .bnav button,.bnav button:first-child,.bnav button:last-child{width:44px;height:44px}
+  .bdots{gap:0;padding:0;border-radius:22px}
+  .bdots button,.bdots button:first-child,.bdots button:last-child,.bdots button[aria-current=true]{width:44px;height:44px;background:none;border-radius:22px;display:grid;place-items:center}
+  .bdots button::before{content:"";width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.45);transition:width .25s}
+  .bdots button[aria-current=true]::before{width:22px;background:#fff}
+  .topbar .wrap{height:44px}
+  .topbar a{height:44px}
+  .mt a,.tagx button,.qt button,.chips button,.lflt button{display:inline-flex;align-items:center;min-height:44px}
+  .hsec .mt{margin-bottom:14px}
+  .mt a{gap:4px}
+  .lt{display:flex;align-items:center;min-height:44px;margin-top:6px}
+  .bcta{min-height:44px;display:inline-flex;align-items:center}
+  footer li a,footer .regions a,footer .tel,footer .copy a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  footer ul{gap:0}
+}
+@media (max-width:680px){
+  .hsec .mt h2,.slogan h2,.gh h2{font-size:26px;line-height:1.35}
+  .awards b{font-size:34px}
+  .book .bc{font-size:20px}
+  .lt{font-size:15px;line-height:1.4;align-items:flex-start;padding-top:2px}
+  section.hsec,section.hsec:last-of-type{padding:36px 0}
+  .gsec{padding:32px 0}
+  .awards{margin-top:28px}
+  /* 封面在手機只留課名 */
+  .lcard .cov.cut em,.lcard .cov.cut i{display:none}
+  .lcard .cov.cut b{font-size:max(15px,9.6cqw)}
+  .lcard .cov.cut .cx{inset:0 30% 0 0;padding-bottom:28px}
+  .g4,.lgrid{column-gap:12px}
+  .li{letter-spacing:-.03em}
+  /* 倒數列三項排得下 */
+  .topbar .wrap,.topbar{font-size:12px}
+  .topbar .wrap{gap:4px;padding:0 10px}
+  .topbar b{font-size:13px}
+  /* 首屏收掉老師與標題之間的空白，圓點不碰到按鈕 */
+  .banner{height:clamp(460px,62vh,530px)}
+  .bnav{bottom:8px}
+  .bdots{background:none}
+  .slide.brand .bmsg,.slide.brand:not(:first-child) .bmsg{margin-bottom:64px}
+}
 </style>
 </head>
 <body>
