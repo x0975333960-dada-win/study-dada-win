@@ -1808,14 +1808,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #8fb8ff;outline-offset:2p
       <li>除法令要求外，我們不會把資料提供給其他人。</li>
     </ul>
     <h3>保存多久</h3>
-    <p>保存到諮詢、檢測與試聽安排完成為止。目的完成後，或您要求刪除時，我們會停止使用並刪除；法令另有規定時依法令辦理。</p>
+    <p>資料保存 12 個月。期間內目的已完成，或您要求刪除時，我們會停止使用並刪除；法令另有規定時依法令辦理。</p>
     <h3>您的權利</h3>
     <p>您可以要求查詢或閱覽、索取複本、補充或更正、停止蒐集處理或利用，以及刪除您的資料。請來電總部 <a href="tel:+88662085709">(06)208-5709</a>，我們會先確認身分再處理。</p>
     <h3>不提供資料會怎樣</h3>
     <p>您可以自由決定是否填寫。必填欄位沒有填，我們就無法透過表單安排預約；您仍可以<a href="#campus">直接來電各分校</a>。</p>
     <h3>未成年學生</h3>
     <p>學生未滿 18 歲時，請由家長或監護人填寫並同意。</p>
-    <p class="callout">版本日期：2026-12-31。內容有調整時，會在本頁更新。</p>
+    <p class="callout">版本日期：2027-01-01。內容有調整時，會在本頁更新。</p>
   </article></div>
 </section>
 
@@ -2106,7 +2106,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8fb8ff;outline-offset:2p
   });
 
   // 預約表單。FORM_ENDPOINT 填入 Apps Script 網頁應用程式網址後才會真的送出。
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby5WU16IT5_U7cZywx8sqv27EQB9Tz8X08zgqj4VPfGsJuUQrbGAMa08MUrLSeTw1a2/exec';
   // 預約試聽用的 Google 表單網址。填入後，預約頁會改成「前往預約表單」按鈕。
   var GFORM_URL = '';
   var TEL = {'善化分校':'(06)585-8996','新市分校':'(06)589-2500','麻豆分校':'(06)571-9365','新化分校':'(06)590-0097','德光分校':'(06)269-7566','大灣分校':'(06)273-2211'};
@@ -2128,15 +2128,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #8fb8ff;outline-offset:2p
     if (bad.length) { ferr.textContent = '請填寫標示必填的欄位，並確認電話號碼正確（市話請加區碼）。'; ferr.hidden = false; bad[0].focus(); return; }
     if (!f.agree.checked) { ferr.textContent = '請勾選同意個人資料使用說明。'; ferr.hidden = false; f.agree.focus(); return; }
     ferr.hidden = true;
-    var data = {student:f.student.value.trim(), parent:f.parent.value.trim(), phone:f.phone.value.trim(), grade:f.grade.value, branch:f.branch.value, school:f.school.value.trim(), item:f.kind.value, time:f.time.value, note:f.note.value.trim().slice(0, 1000), website:f.website.value, source:'study', consent:'2026-12-31'};
+    var data = {student:f.student.value.trim(), parent:f.parent.value.trim(), phone:f.phone.value.trim(), grade:f.grade.value, branch:f.branch.value, school:f.school.value.trim(), item:f.kind.value, time:f.time.value, note:f.note.value.trim().slice(0, 1000), website:f.website.value, source:'study', consent:'consent-2027-01-noname'};
     var sum = '【大大升學 預約】\n預約項目：' + data.item + '\n希望分校：' + data.branch + '\n學生姓名：' + data.student + '\n學生年級：' + data.grade + (data.school ? '\n就讀學校：' + data.school : '') + '\n家長姓名：' + data.parent + '\n聯絡電話：' + data.phone + '\n方便聯絡：' + data.time + (data.note ? '\n想諮詢：' + data.note : '');
     if (!FORM_ENDPOINT) { showDone('線上預約尚未開通', '資料沒有送出。請複製下方內容傳給分校，或直接來電預約。', sum, data.branch); return; }
     var btn = tform.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '送出中…';
-    fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+    var ctl = window.AbortController ? new AbortController() : null, tmr = ctl && setTimeout(function(){ ctl.abort(); }, 15000);
+    fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data), signal: ctl ? ctl.signal : undefined})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(j){ if (!j || j.ok !== true) throw new Error(j && j.code); showDone('已收到您的預約', data.branch + '專人會儘快與您聯繫，安排' + data.item + '時段。', sum, data.branch); tform.reset(); })
       .catch(function(){ showDone('送出失敗', '網路或系統發生問題，資料沒有送出。請複製下方內容傳給分校，或直接來電預約。', sum, data.branch); })
-      .then(function(){ btn.disabled = false; btn.textContent = '送出預約'; });
+      .then(function(){ if (tmr) clearTimeout(tmr); btn.disabled = false; btn.textContent = '送出預約'; });
   });
   if (GFORM_URL) { tform.hidden = true; var gf = document.createElement('div'); gf.className = 'fdone gform'; gf.innerHTML = '<h3>線上預約</h3><p>點下面的按鈕填寫預約表單，分校會在收到後與您聯繫。</p><a class="btn" target="_blank" rel="noopener" href="' + GFORM_URL + '">前往預約表單</a><p class="hint">也可以直接撥打各分校電話預約。</p>'; tform.parentNode.insertBefore(gf, tform); }
   tform.addEventListener('input', function(e){ if (e.target.classList) e.target.classList.remove('bad'); ferr.hidden = true; });
